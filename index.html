@@ -1,0 +1,55 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <title>My Diary</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <div class="container">
+
+    <!-- Login Page -->
+    <div id="login-page" class="page active">
+      <h2>Login</h2>
+      <input type="text" id="username" placeholder="Username">
+      <input type="password" id="password" placeholder="Password">
+      <button onclick="login()">Login</button>
+    </div>
+
+    <!-- Diary Page -->
+    <div id="diary-page" class="page">
+      <h1>My Diary</h1>
+      <div class="tabs">
+        <button onclick="showTab('write')">Write Today</button>
+        <button onclick="showTab('view')">View by Date</button>
+        <button onclick="toggleAngryMode()">Angry Mode</button>
+        <button type="button" onclick="logout()">Logout</button>
+
+      </div> 
+
+
+      <!-- Write Today’s Diary -->
+      <div id="write" class="tab-content active">
+        <h2>Write Today's Diary</h2>
+        <p id="today-date"></p>
+        <textarea id="good" placeholder="Good thing you did today"></textarea>
+        <textarea id="good-reason" placeholder="Reason for the good thing"></textarea>
+        <textarea id="bad" placeholder="Bad thing you did today"></textarea>
+        <textarea id="bad-reason" placeholder="Reason for the bad thing"></textarea>
+        <textarea id="content" placeholder="Your diary content"></textarea>
+        <button onclick="saveDiary()">Save Diary</button>
+      </div>
+
+      <!-- View Diary -->
+      <div id="view" class="tab-content">
+        <h2>View Diary by Date</h2>
+        <input type="date" id="view-date">
+        <button onclick="loadDiary()">View</button>
+        <div id="view-result"></div>
+      </div>
+    </div>
+
+  </div>
+  <script src="script.js"></script>
+</body>
+</html>
